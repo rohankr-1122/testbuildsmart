@@ -16,7 +16,29 @@ import java.util.stream.Collectors;
 public class NotificationService {
 
     private final NotificationRepository notificationRepository;
-    // idGeneratorService removed as it is no longer used
+    private final IdGeneratorService idGeneratorService;
+
+    @Transactional
+    public void notifyTaskAssignment(ProjectTask task) {
+        if (task.getAssignedTo() == null || task.getAssignedTo().isBlank()) {
+            return;
+        }
+
+        Notification notification = Notification.builder()
+            .notificationId(idGeneratorService.generateNotificationId())
+            .userId(task.getAssignedTo())
+            .project(task.getProject())
+            .type(NotificationType.TASK_ASSIGNED)
+            .title("New Task Assigned: " + task.getTaskId())
+            .message("You have been assigned a new task (" + task.getTaskId() + "): " 
+                + task.getDescription() + ". Planned: " 
+                + task.getPlannedStart() + " to " + task.getPlannedEnd())
+            .isRead(false)
+            .relatedTask(task)
+            .build();
+
+        notificationRepository.save(notification);
+    }
 
     @Transactional(readOnly = true)
     public List<NotificationResponse> getAllNotifications() {
@@ -54,10 +76,6 @@ public class NotificationService {
         return notificationRepository.markAllAsReadForUser(userId);
     }
 
-    // notifyTaskAssignment removed: User entity is no longer present
-    // notifyApprovalRequired removed: User entity is no longer present
-    // notifyApprovalStatus removed: User entity is no longer present
-    // notifyMilestoneUpdate removed: User entity is no longer present
 
     private NotificationResponse mapToResponse(Notification notification) {
         return NotificationResponse.builder()

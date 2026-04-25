@@ -1,10 +1,12 @@
 package com.buildsmart.projectmanager.entity;
 
 public enum DepartmentCode {
-    FIN("Finance Officer"),
-    VEN("Vendor"),
-    SE("Site Engineer"),
-    SO("Safety Officer");
+    ADMIN("Admin"),
+    PROJECT_MANAGER("Project Manager"),
+    SITE_ENGINEER("Site Engineer"),
+    SAFETY_OFFICER("Safety Officer"),
+    VENDOR("Vendor"),
+    FINANCE_OFFICER("Finance Officer");
 
     private final String displayName;
 

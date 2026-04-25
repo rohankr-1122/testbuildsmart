@@ -2,6 +2,7 @@ package com.buildsmart.projectmanager.dto;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.*;
 import java.time.LocalDate;
 
@@ -9,12 +10,14 @@ import java.time.LocalDate;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
+@Schema(description = "Task response")
 public class TaskResponse {
 
     private String taskId;
     private String projectId;
     private String description;
     private String assignedDepartment;
+    @Schema(description = "User ID of the assigned user (from IAM service)", example = "USR001")
     private String assignedTo;
     private LocalDate plannedStart;
     private LocalDate plannedEnd;

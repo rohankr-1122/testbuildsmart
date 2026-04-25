@@ -28,7 +28,7 @@ public class ProjectTask {
     @Column(nullable = false)
     private DepartmentCode assignedDepartment;
 
-    @Column(length = 100)
+    @Column(nullable = false, length = 20)
     private String assignedTo;
 
     @Column(nullable = false)

@@ -38,7 +38,7 @@ public class ApprovalService {
             .amount(request.getAmount())
             .status(ApprovalStatus.PENDING)
             .requestedByName(request.getRequestedBy() != null ? request.getRequestedBy() : "System")
-            .requestedByDepartment(request.getRequestedByDepartment() != null ? DepartmentCode.valueOf(request.getRequestedByDepartment()) : DepartmentCode.FIN)
+            .requestedByDepartment(request.getRequestedByDepartment() != null ? DepartmentCode.valueOf(request.getRequestedByDepartment()) : DepartmentCode.FINANCE_OFFICER)
             .requestedAt(LocalDateTime.now())
             .build();
 

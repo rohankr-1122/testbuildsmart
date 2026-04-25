@@ -175,7 +175,10 @@ public class ProjectService {
 
         task = taskRepository.save(task);
         log.info("Created task {} for project {}", taskId, projectId);
-        
+
+        // Notify the assigned user
+        notificationService.notifyTaskAssignment(task);
+
         return mapTaskToResponse(task);
     }
 

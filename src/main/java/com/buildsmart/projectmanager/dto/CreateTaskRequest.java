@@ -22,10 +22,11 @@ public class CreateTaskRequest {
     private String description;
 
     @NotNull(message = "Assigned department is required")
-    @Schema(description = "Department to assign the task to", example = "SE")
+    @Schema(description = "Role/Department to assign the task to (matches IAM roles)", example = "SITE_ENGINEER")
     private DepartmentCode assignedDepartment;
 
-    @Schema(description = "Person assigned to the task", example = "John Doe")
+    @NotBlank(message = "Assigned user ID is required")
+    @Schema(description = "User ID of the person assigned to the task (from IAM service)", example = "USR001")
     private String assignedTo;
 
     @NotNull(message = "Planned start date is required")

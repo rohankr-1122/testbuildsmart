@@ -12,7 +12,7 @@ import java.util.Set;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-@EqualsAndHashCode(exclude = {"milestones", "taskStructure"})
+@EqualsAndHashCode(exclude = {"milestones"})
 public class ProjectTemplate {
 
     @Id
@@ -40,10 +40,6 @@ public class ProjectTemplate {
     @Builder.Default
     private Set<TemplateMilestone> milestones = new HashSet<>();
 
-    @OneToMany(mappedBy = "template", cascade = CascadeType.ALL, orphanRemoval = true)
-    @Builder.Default
-    private Set<TemplateTask> taskStructure = new HashSet<>();
-
     @PrePersist
     protected void onCreate() {
         createdAt = LocalDateTime.now();
@@ -52,10 +48,5 @@ public class ProjectTemplate {
     public void addMilestone(TemplateMilestone milestone) {
         milestones.add(milestone);
         milestone.setTemplate(this);
-    }
-
-    public void addTask(TemplateTask task) {
-        taskStructure.add(task);
-        task.setTemplate(this);
     }
 }

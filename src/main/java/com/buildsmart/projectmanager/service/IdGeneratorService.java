@@ -32,23 +32,14 @@ public class IdGeneratorService {
 
 
     public String generateTaskId(DepartmentCode departmentCode) {
-        String prefix;
-        switch (departmentCode) {
-            case FIN:
-                prefix = "FIN";
-                break;
-            case VEN:
-                prefix = "VN";
-                break;
-            case SE:
-                prefix = "SE";
-                break;
-            case SO:
-                prefix = "SO";
-                break;
-            default:
-                prefix = "TASK";
-        }
+        String prefix = switch (departmentCode) {
+            case FINANCE_OFFICER -> "FIN";
+            case VENDOR -> "VN";
+            case SITE_ENGINEER -> "SE";
+            case SAFETY_OFFICER -> "SO";
+            case PROJECT_MANAGER -> "PM";
+            case ADMIN -> "ADM";
+        };
 
         Integer maxNumber = taskRepository.findMaxTaskIdNumber(prefix);
         int nextNumber = (maxNumber != null) ? maxNumber + 1 : 1;

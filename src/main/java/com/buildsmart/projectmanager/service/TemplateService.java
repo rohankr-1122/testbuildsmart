@@ -8,7 +8,6 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -35,7 +34,6 @@ public class TemplateService {
     public ProjectTemplate getTemplateEntityById(String templateId) {
         ProjectTemplate template = templateRepository.findByTemplateIdWithMilestones(templateId)
             .orElseThrow(() -> new InvalidTemplateException(templateId));
-        templateRepository.findByTemplateIdWithTasks(templateId);
         return template;
     }
 
@@ -55,30 +53,13 @@ public class TemplateService {
                 .build())
             .collect(Collectors.toList());
 
-        List<TemplateResponse.TemplateTaskResponse> tasks = template.getTaskStructure()
-            .stream()
-            .map(t -> TemplateResponse.TemplateTaskResponse.builder()
-                .taskTemplateId(t.getTaskTemplateId())
-                .name(t.getName())
-                .description(t.getDescription())
-                .assignedDepartment(t.getAssignedDepartment().name())
-                .estimatedDurationDays(t.getEstimatedDurationDays())
-                .milestoneId(t.getMilestoneId())
-                .dependencies(t.getDependencies() != null && !t.getDependencies().isEmpty()
-                    ? Arrays.asList(t.getDependencies().split(","))
-                    : List.of())
-                .build())
-            .collect(Collectors.toList());
-
         return TemplateResponse.builder()
             .templateId(template.getTemplateId())
             .templateName(template.getTemplateName())
             .description(template.getDescription())
             .isActive(template.getIsActive())
             .milestones(milestones)
-            .taskStructure(tasks)
             .totalMilestones(milestones.size())
-            .totalTasks(tasks.size())
             .build();
     }
 }

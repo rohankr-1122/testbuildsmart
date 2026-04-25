@@ -15,9 +15,6 @@ public interface ProjectTemplateRepository extends JpaRepository<ProjectTemplate
     @Query("SELECT DISTINCT t FROM ProjectTemplate t LEFT JOIN FETCH t.milestones WHERE t.templateId = :templateId")
     Optional<ProjectTemplate> findByTemplateIdWithMilestones(String templateId);
     
-    @Query("SELECT DISTINCT t FROM ProjectTemplate t LEFT JOIN FETCH t.taskStructure WHERE t.templateId = :templateId")
-    Optional<ProjectTemplate> findByTemplateIdWithTasks(String templateId);
-    
     List<ProjectTemplate> findByIsActiveTrue();
     
     boolean existsByTemplateId(String templateId);

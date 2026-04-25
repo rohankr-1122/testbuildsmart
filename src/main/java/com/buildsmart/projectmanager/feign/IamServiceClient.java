@@ -1,5 +1,6 @@
 package com.buildsmart.projectmanager.feign;
 
+import com.buildsmart.projectmanager.feign.dto.IamAllUsersResponse;
 import com.buildsmart.projectmanager.feign.dto.IamProfileResponse;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -14,5 +15,7 @@ public interface IamServiceClient {
 
     @GetMapping("/users/profile")
     IamProfileResponse getCurrentUserProfile(@RequestHeader("Authorization") String authorization);
-}
 
+    @GetMapping("/admin/users")
+    IamAllUsersResponse getAllUsers(@RequestHeader("Authorization") String authorization);
+}
